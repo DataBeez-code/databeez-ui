@@ -115,17 +115,17 @@ Le app su Tailwind v3 ricevono i token con il preset e l'import di `globals.css`
 
 ## App consumatrici e versione corrente
 
-Versioni nei `package.json` delle app (aggiornate a ogni adozione, TASK-888.13–.19):
+Versioni nei `package.json` delle app (aggiornate a ogni adozione, TASK-888.13–.19; v0.11.0 con TASK-967):
 
 | App | Percorso | Versione in uso |
 |-----|----------|----------------|
-| BeeGraph | `beegraph` | `v0.10.0` (Tailwind 4, `theme.css`) |
-| BeeMap | `beemap` | `v0.10.0` (Tailwind 4, `theme.css`) |
-| Data Alveus | `data-alveus/frontend` | `v0.10.0` |
-| Bumblebee | `bumblebee/src/frontend` | `v0.10.0` |
-| Swarm | `databeez-swarm/src/frontend` | `v0.10.0` |
-| Haive | `databeez-haive/frontend` | `v0.10.0` |
-| BeeScout | `beescout` | `v0.10.0` (Tailwind 4, `theme.css`) |
+| BeeGraph | `beegraph` | `v0.11.0` (Tailwind 4, `theme.css`) |
+| BeeMap | `beemap` | `v0.11.0` (Tailwind 4, `theme.css`) |
+| Data Alveus | `data-alveus/frontend` | `v0.11.0` |
+| Bumblebee | `bumblebee/src/frontend` | `v0.11.0` |
+| Swarm | `databeez-swarm/src/frontend` | `v0.11.0` |
+| Haive | `databeez-haive/frontend` | `v0.11.0` |
+| BeeScout | `beescout` | `v0.11.0` (Tailwind 4, `theme.css`) |
 
 abbrevia-portal non usa la libreria e resta fuori dal design system: ha uno stile proprio.
 Piano di allineamento: epic TASK-888 e TASK-896 (v0.10.0) nel backlog, milestone «PROD - DESIGN SYSTEM».
