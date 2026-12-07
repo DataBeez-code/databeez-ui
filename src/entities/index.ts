@@ -3,7 +3,6 @@ import {
   Store,
   Landmark,
   Globe,
-  Receipt,
   HelpCircle,
   Briefcase,
   User,
@@ -58,10 +57,10 @@ export function getPersonMeta(subType: string | undefined): PersonMeta {
 }
 
 // ---------------------------------------------------------------------------
-// Tipi organizzazione (S, D, E, X, P, A)
+// Tipi organizzazione (S, D, E, X, N, A)
 // ---------------------------------------------------------------------------
 
-export type OrgType = 'S' | 'D' | 'E' | 'X' | 'P' | 'A'
+export type OrgType = 'S' | 'D' | 'E' | 'X' | 'N' | 'A'
 
 export interface OrgMeta {
   label: string
@@ -73,7 +72,7 @@ export const ORG_TYPE_META: Record<OrgType, OrgMeta> = {
   D: { label: 'Ditta individuale', icon: Store },
   E: { label: 'Ente pubblico', icon: Landmark },
   X: { label: 'Estera', icon: Globe },
-  P: { label: 'PIVA', icon: Receipt },
+  N: { label: 'Non iscritta', icon: Briefcase },
   A: { label: 'Altro', icon: HelpCircle },
 }
 
