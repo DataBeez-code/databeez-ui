@@ -12,7 +12,7 @@ export interface PersonMeta {
 }
 export declare const PERSON_TYPE_META: Record<'F' | 'P' | 'A', PersonMeta>;
 export declare function getPersonMeta(subType: string | undefined): PersonMeta;
-export type OrgType = 'S' | 'D' | 'E' | 'X' | 'P' | 'A';
+export type OrgType = 'S' | 'D' | 'E' | 'X' | 'N' | 'A';
 export interface OrgMeta {
     label: string;
     icon: LucideIcon;
