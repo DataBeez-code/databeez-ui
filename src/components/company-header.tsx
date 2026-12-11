@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MapPin } from "lucide-react"
+import { Link2, MapPin } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { getOrgMeta, getPersonMeta, getSubjectMeta } from "@/entities"
@@ -9,6 +9,18 @@ import { StatusBadge, type StatusBadgeProps } from "./status-badge"
 export interface CompanyHeaderAteco {
   codice?: string | null
   descrizione?: string | null
+}
+
+/**
+ * Rimando all'altra metà di un ente con attività commerciale (TASK-977, 11/12/2026).
+ * `ruolo` è il ruolo dell'ALTRA metà, come in honey-api: "ente" = questo soggetto è l'attività
+ * di quell'ente; "attivita" = questo soggetto è l'ente e quella è la sua attività iscritta.
+ */
+export interface CompanyHeaderLegame {
+  ruolo: "ente" | "attivita"
+  href: string
+  /** Denominazione dell'altra metà (testo del link). */
+  label: string
 }
 
 export interface CompanyHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
@@ -28,6 +40,8 @@ export interface CompanyHeaderProps extends Omit<React.HTMLAttributes<HTMLElemen
   statoVariant?: StatusBadgeProps["variant"]
   /** Sede o comune. */
   sede?: string | null
+  /** Rimando all'altra metà (ente ↔ attività commerciale). Senza, l'intestazione è quella di sempre. */
+  legame?: CompanyHeaderLegame
   /** Slot a destra del titolo: azioni, RiskBadge, … */
   actions?: React.ReactNode
   /** Livello del titolo (default h2). */
@@ -45,6 +59,11 @@ export function deriveStatoVariant(stato: string): NonNullable<StatusBadgeProps[
   if (/sospes|inattiv|liquidaz|sciogliment/.test(s)) return "warning"
   if (/attiv|in corso/.test(s)) return "success"
   return "neutral"
+}
+
+const LEGAME_PREFISSO: Record<CompanyHeaderLegame["ruolo"], string> = {
+  ente: "Attività commerciale di",
+  attivita: "Ente con attività iscritta:",
 }
 
 const present = (v: string | null | undefined): v is string => !!v && v.trim() !== ""
@@ -70,6 +89,7 @@ function CompanyHeader({
   stato,
   statoVariant,
   sede,
+  legame,
   actions,
   headingLevel = "h2",
   className,
@@ -130,6 +150,15 @@ function CompanyHeader({
               </span>
             )}
           </div>
+        )}
+        {legame && (
+          <p className="inline-flex flex-wrap items-center gap-1 text-sm text-text-base">
+            <Link2 className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
+            <span className="text-xs text-text-muted">{LEGAME_PREFISSO[legame.ruolo]}</span>
+            <a href={legame.href} className="hover:text-databeez-primary hover:underline">
+              {legame.label}
+            </a>
+          </p>
         )}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}

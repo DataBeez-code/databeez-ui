@@ -58,3 +58,24 @@ export const Cessato: Story = {
     actions: <RiskBadge level="na" />,
   },
 }
+
+export const AttivitaDiEnte: Story = {
+  args: {
+    tipoSoggetto: "O",
+    sottotipo: "S",
+    nome: "Azienda Municipalizzata di Esempio",
+    codiceFiscale: "00000000001",
+    stato: "Attiva",
+    legame: { ruolo: "ente", href: "#", label: "COMUNE DI ESEMPIO" },
+  },
+}
+
+export const EnteConAttivita: Story = {
+  args: {
+    tipoSoggetto: "O",
+    sottotipo: "E",
+    nome: "COMUNE DI ESEMPIO",
+    codiceFiscale: "00000000001",
+    legame: { ruolo: "attivita", href: "#", label: "AZIENDA MUNICIPALIZZATA DI ESEMPIO" },
+  },
+}

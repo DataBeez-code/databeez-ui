@@ -8,6 +8,7 @@ describe("ORG_TYPE_META", () => {
   })
 
   it("N è «Non iscritta»", () => {
+    expect(getOrgMeta("S").label).toBe("Impresa iscritta")
     expect(getOrgMeta("N").label).toBe("Non iscritta")
   })
 

@@ -68,7 +68,7 @@ export interface OrgMeta {
 }
 
 export const ORG_TYPE_META: Record<OrgType, OrgMeta> = {
-  S: { label: 'Società', icon: Building2 },
+  S: { label: 'Impresa iscritta', icon: Building2 },
   D: { label: 'Ditta individuale', icon: Store },
   E: { label: 'Ente pubblico', icon: Landmark },
   X: { label: 'Estera', icon: Globe },
